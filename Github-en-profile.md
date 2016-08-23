@@ -1,7 +1,8 @@
 ### Powershell PackageManagement
 
 **PackageManagement aka OneGet** is een package manager manager. Hiermee kun je package repositories toevoegen en beheren. 
-Zie hier een lijst van OneGet Providers [https://github.com/OneGet/oneget/issues/77](https://github.com/OneGet/oneget/issues/77).Zie hier: [https://blogs.msdn.microsoft.com/powershell/2016/03/08/package-management-preview-march-2016-for-powershell-4-3-is-now-available/](https://blogs.msdn.microsoft.com/powershell/2016/03/08/package-management-preview-march-2016-for-powershell-4-3-is-now-available/)
+Zie hier een lijst van OneGet Providers [https://github.com/OneGet/oneget/issues/77](https://github.com/OneGet/oneget/issues/77).
+Zie hier: [https://blogs.msdn.microsoft.com/powershell/2016/03/08/package-management-preview-march-2016-for-powershell-4-3-is-now-available/](https://blogs.msdn.microsoft.com/powershell/2016/03/08/package-management-preview-march-2016-for-powershell-4-3-is-now-available/)
 
 Chocolatey bevat Windows packages: [https://chocolatey.org/](https://chocolatey.org/).
 

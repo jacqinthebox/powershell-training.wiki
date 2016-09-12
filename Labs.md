@@ -43,7 +43,8 @@ Vagrant.configure(2) do |config|
   config.vm.hostname = "lab01"
 end
 ```
-Sla de Vagrant op
+
+Bewaar de veranderingen.
 
 ## Start de Vagrant box
 

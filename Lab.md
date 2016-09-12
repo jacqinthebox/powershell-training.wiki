@@ -49,8 +49,9 @@ Bewaar de veranderingen.
 
 ## Start de Vagrant box
 
+```
 vagrant up
-
+```
 
 ## Login
 ```

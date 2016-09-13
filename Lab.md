@@ -2,11 +2,14 @@
 ## Installeer Virtualbox
 
 [Virtualbox](https://www.virtualbox.org/wiki/Downloads)
+Voeg c:\program files\oracle\virtualbox to aan je pad
 
 
 ## Installeer Vagrant
 
 [Vagrant](https://www.vagrantup.com/downloads.html)
+Voeg c:\hashicorp\vagrant\bin toe aan je pad
+
 
 ## Maak een folderstructuur voor Vagrant 
 

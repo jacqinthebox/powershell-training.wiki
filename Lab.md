@@ -59,7 +59,7 @@ end
 
 Vagrant.configure(2) do |config|
   config.vm.define "lab02" 
-  config.vm.box = "jacqinthebox/windowsserver2016core"
+  config.vm.box = "jacqinthebox/windowsserver2016core5"
   config.vm.hostname = "lab02"
   config.vm.network :forwarded_port, guest: 3389, host: 33992, id: "rdp", auto_correct: true
   config.vm.network "private_network", ip: "192.168.50.20"

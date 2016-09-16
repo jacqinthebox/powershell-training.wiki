@@ -35,6 +35,7 @@ vagrant init jacqinthebox/windowsserver2016
 
 ## Edit de Vagrantfile
 
+### Vagrantfile voor Windows Server 2016 TP5 met GUI
 ```
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
@@ -44,7 +45,24 @@ Vagrant.configure(2) do |config|
   config.vm.define "lab01" 
   config.vm.box = "jacqinthebox/windowsserver2016"
   config.vm.hostname = "lab01"
-  config.vm.network :forwarded_port, guest: 3389, host: 33990, id: "rdp", auto_correct: true
+  config.vm.network :forwarded_port, guest: 3389, host: 33991, id: "rdp", auto_correct: true
+  config.vm.network "private_network", ip: "192.168.50.10"
+end
+```
+
+### Vagrantfile voor Windows Server 2016 TP5 core
+
+```
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+
+Vagrant.configure(2) do |config|
+  config.vm.define "lab02" 
+  config.vm.box = "jacqinthebox/windowsserver2016core"
+  config.vm.hostname = "lab02"
+  config.vm.network :forwarded_port, guest: 3389, host: 33992, id: "rdp", auto_correct: true
+  config.vm.network "private_network", ip: "192.168.50.20"
 end
 ```
 

@@ -19,7 +19,7 @@ Install-Package git
 ### Clone een repo
 
 ```Powershell
-git clone https://github.com/AzureArchitects/powershell-training.git
+git clone https://github.com/jacqinthebox/powershell-training.git
 ```
 
 ### Installeer Posh-Git

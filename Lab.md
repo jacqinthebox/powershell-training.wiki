@@ -103,10 +103,10 @@ ping 192.168.56.10
 ## Remoting vanaf je laptop
 
 ```
-#zowel lokaal als op de remote machine:
-Enable-PSRemoting -SkipNetworkProfileCheck -Force (public networks)
+#uitvoeren op je laptop en op de server 
+Enable-PSRemoting -SkipNetworkProfileCheck -Force
 
-#op je laptop alle machines als trusted hosts configureren:
+#op je laptop alle vm's als trusted hosts configureren:
 Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
 ```
 

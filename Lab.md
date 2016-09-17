@@ -99,3 +99,16 @@ Kijk of de 2 servers elkaar kunnen pingen.
 netsh advfirewall set allprofiles state off
 ping 192.168.56.10
 ```
+
+## Remoting vanaf je laptop
+
+```
+#zowel lokaal als op de remote machine:
+Enable-PSRemoting -SkipNetworkProfileCheck -Force (public networks)
+
+#op je laptop alle machines als trusted hosts configureren:
+Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
+```
+
+
+

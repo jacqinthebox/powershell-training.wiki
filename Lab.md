@@ -91,3 +91,11 @@ vagrant halt
 ```
 vagrant destroy
 ```
+
+## Pingcheck
+
+Kijk of de 2 servers elkaar kunnen pingen.
+```
+netsh firewall set icmpsetting 8
+ping 192.168.56.10
+```

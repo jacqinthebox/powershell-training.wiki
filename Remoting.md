@@ -31,8 +31,6 @@ Enable-PSRemoting -SkipNetworkProfileCheck -Force
 Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
 ```
 
-### Run some code
-- Check with Invoke-Command which services are stopped on the Domain Controller Server
 
 ## One 1 One
 

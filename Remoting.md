@@ -107,8 +107,12 @@ $allerrors | Group-Object Source -NoElement
 ```
 
 # 4. The Second Hop problem
+Prerequisites:
 - From your W10 client
 - Create shares on the domain controller and on the member server (see part 1) 
+
+![](https://dl.dropboxusercontent.com/u/25670673/powershell-training/secondhop.jpeg)
+
 
 * MEMBER01 = Server 2016 member server met GUI
 * AD01 = Domain Controller

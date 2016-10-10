@@ -2,7 +2,7 @@
 
 Find out which cmdlets have a computer parameter
 
-```
+```Powershell
 Get-Command | where { $_.parameters.keys -contains "ComputerName" }
 
 Get-Command | where { $_.parameters.keys -contains "ComputerName" -and $_.parameters.keys -notcontains "Session"}
@@ -23,14 +23,13 @@ Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred
   - 1 x Domain Controller (Server 2016 Core)
   - 1 x Member server (Server 2016 Gui or Core)
 
+### Op de Win10 client:
+```
+Enable-PSRemoting -SkipNetworkProfileCheck -Force
+Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
+```
 
-
-
-
-
-### 2. Enable Remoting on the W10 client and run some code
-- Logon to the W10 client (or to the member server if you don't have one)
-- run Enable-PSSRemoting (only on the W10 client)
+### Run some code
 - Check with Invoke-Command which services are stopped on the Domain Controller Server
 - Optional: try these commands as well to get the hang of it
 

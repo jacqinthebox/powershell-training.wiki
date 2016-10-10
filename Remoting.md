@@ -36,12 +36,29 @@ Set-Item "wsman:\localhost\client\trustedhosts" -Value "*"
 - Optional: try these commands as well to get the hang of it 
 
 One 1 One
+
 ```Powershell
-Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-childitem "c:\program files"}  
-Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-service -first 4 }  
-Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-service | select * -First 10 | ft } 
-Invoke-Command -ComputerName ad01 -FilePath -FilePath getinfo.ps1
+Invoke-command -ComputerName lab01 -Credential  $cred -Scriptblock { get-childitem "c:\program files"}  
+Invoke-command -ComputerName lab01 -Credential  $cred -Scriptblock { get-service -first 4 }  
+Invoke-command -ComputerName lab01 -Credential  $cred -Scriptblock { get-service | select * -First 10 | ft } 
+Invoke-Command -ComputerName lab01 -FilePath -FilePath getinfo.ps1
 ```
+
+###Run these commands on your domain controller (Server core)
+Create a shared folder
+
+```Powershell
+Invoke-Command -ComputerName "192.168.56.110" -Credential $cred -ScriptBlock { New-Item c:\share -ItemType Directory }
+Invoke-Command -ComputerName "192.168.56.110" -Credential $cred -ScriptBlock { New-SmbShare -Path C:\share -Name Share -FullAccess "vagrant","admin" }
+```
+
+###Run these commands on your member server:
+```Powershell
+Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { New-Item -ItemType Directory -Path "c:\temp" }
+Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { New-Item -ItemType File -Path "c:\temp\keys.txt" }
+Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { "q6346426346478rjhuerdhjsg" | Out-file "c:\temp\keys.txt" } 
+```
+
 
 One 2 Many + Persistent Sessions:
 ```Powershell

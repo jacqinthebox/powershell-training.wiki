@@ -7,9 +7,8 @@ $result = $false
 $x = 1
 while ($result -eq $false) {
 
-
 <#   schrijf deze code #> 
-
+# $sam = ($first_name.Substring(0,3) + $last_name.Substring(0,3)).ToLower()
 
 }
 $result

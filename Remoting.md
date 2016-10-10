@@ -11,9 +11,9 @@ Get-Command | where { $_.parameters.keys -contains "ComputerName" `
 
 Execute these commands (don't forget to declare $cred):
 ```Powershell
-Get-WMIObject Win32_NTLogEvent -computer 192.168.56.101 -credential $cred  
-Get-WMIObject Win32_Service -computer 192.168.56.101 -credential $cred  
-Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred  
+Get-WMIObject Win32_NTLogEvent -computer 192.168.56.110 -credential $cred  
+Get-WMIObject Win32_Service -computer 192.168.56.110 -credential $cred  
+Get-WMIObject Win32_Process -computer 192.168.56.110 -credential $cred  
 ```
 
 

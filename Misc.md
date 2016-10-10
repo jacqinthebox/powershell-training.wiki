@@ -27,7 +27,7 @@ Hints:
 Check een array: $users -contains "Naam" of $users -notcontains "Naam"
 
 
-
+![](http://2.bp.blogspot.com/-4ObIUYYC1pI/VqhGOwe69rI/AAAAAAAAJTc/SKWsea9PdEc/s1600/Screen%2BShot%2B2559-01-27%2Bat%2B11.22.15.png)
 
 
 

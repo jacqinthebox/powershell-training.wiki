@@ -1,4 +1,4 @@
-# Legacy Remoting
+# 1. Legacy Remoting
 
 Find out which cmdlets have a computer parameter
 
@@ -17,7 +17,7 @@ Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred
 ```
 
 
-# Powershell Remoting
+# 2. Powershell Remoting
 
 ## Infrastructure 
   - 1 W10 client
@@ -80,7 +80,7 @@ Export-PSSession -session $session -CommandName *-AD* -outputmodule RemoteAD
 Import-Module RemoteAD -prefix Remote
 ```
 
-# The As-Job switch
+# 3. The As-Job switch
 From the W10 client, start a new PSSession with multiple computers
 
 ```Powershell
@@ -106,7 +106,7 @@ $allerrors = icm { receive-job events -keep } -session $all
 $allerrors | Group-Object Source -NoElement 
 ```
 
-# The Second Hop problem
+# 4. The Second Hop problem
 - From your W10 client
 - Create shares on the domain controller and on the member server 
 

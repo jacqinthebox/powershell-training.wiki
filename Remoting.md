@@ -17,18 +17,17 @@ Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred
 
 
 ## Powershell Remoting
-### Infra: 
-  - 1 W10 client, 1 x Server Core DC, 1 x Server Core Member
-  - DC is DNS server
 
-### 1. Prepare
-Join the W10 client and the Memberserver to the domain: 
-  - Open Powershell
-```Powershell
-$domain = 'YourDomainName'
-$cred = Get-Credential
-Add-Computer -Domainname $domain  -DomainCredential $cred
-```  
+### Infrastructure 
+  - 1 W10 client
+  - 1 x Domain Controller (Server 2016 Core)
+  - 1 x Member server (Server 2016 Gui or Core)
+
+
+
+
+
+
 ### 2. Enable Remoting on the W10 client and run some code
 - Logon to the W10 client (or to the member server if you don't have one)
 - run Enable-PSSRemoting (only on the W10 client)

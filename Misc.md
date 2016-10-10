@@ -27,6 +27,18 @@ Hints:
 Check een array: $users -contains "Naam" of $users -notcontains "Naam"
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 ## Spoiler
 1. Stel eerst de inlognaam samen
 $prefix = ($first_name.Substring(0,3) + $last_name.Substring(0,3)).ToLower()

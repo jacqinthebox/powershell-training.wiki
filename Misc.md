@@ -1,3 +1,8 @@
+#Misc 1
+
+Bij een bedrijf is de naming convention voor inlognamen: eerste 3 letters voornaam en eerste 3 letters achternaam + volgnummer. De inlognaam moet wel uniek zijn. Zoek de eerste unieke inlognaam.
+
+
 ```Powershell
 # naming convention: eerste 3 letters voornaam en eerste 3 letters achternaam + volgnummer
 # $sam = ($first_name.Substring(0,3) + $last_name.Substring(0,3)).ToLower()

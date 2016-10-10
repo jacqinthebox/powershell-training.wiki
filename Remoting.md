@@ -1,3 +1,22 @@
+## Legacy Remoting
+
+Find out which cmdlets have a computer parameter
+
+```
+Get-Command | where { $_.parameters.keys -contains "ComputerName" }
+
+Get-Command | where { $_.parameters.keys -contains "ComputerName" -and $_.parameters.keys -notcontains "Session"}
+```
+
+Execute these commands (don't forget to declare $cred):
+```
+Get-WMIObject Win32_NTLogEvent -computer 192.168.56.101 -credential $cred  
+Get-WMIObject Win32_Service -computer 192.168.56.101 -credential $cred  
+Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred  
+```
+
+
+## Powershell Remoting
 ### Infra: 
   - 1 W10 client, 1 x Server Core DC, 1 x Server Core Member
   - DC is DNS server

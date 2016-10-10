@@ -25,17 +25,26 @@ Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred
   - 1 x Member server (Server 2016 Gui or Core)
 
 ### Op de Win10 client:
-```
+
+```Powershell
 Enable-PSRemoting -SkipNetworkProfileCheck -Force
 Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
 ```
 
 ### Run some code
 - Check with Invoke-Command which services are stopped on the Domain Controller Server
-- Optional: try these commands as well to get the hang of it
+- Optional: try these commands as well to get the hang of it 
 
+One 1 One
 ```Powershell
-Enable-PSRemoting
+Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-childitem "c:\program files"}  
+Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-service -first 4 }  
+Invoke-command -ComputerName ad01 -Credential  $cred -Scriptblock { get-service | select * -First 10 | ft } 
+Invoke-Command -ComputerName ad01 -FilePath -FilePath getinfo.ps1
+```
+
+One 2 Many + Persistent Sessions:
+```Powershell
 $session = New-PSSession -Computername AD01
 Invoke-Command -ScriptBlock { Get-Service wuauserv } -Session $session 
 Invoke-Command -ScriptBlock { Get-CimInstance Win32_OperatingSystem } -Session $session | select PSComputername, Caption,InstallDate | format-list 
@@ -43,7 +52,7 @@ Invoke-Command -computerName AD01,MEMBER01 -command { Get-EventLog Security -new
 Invoke-Command -Session $session { get-wmiObject -Class Win32_operatingsystem | select caption }  
 ```
 
-### 3. Implicit Remoting
+### Implicit Remoting
 - Logon to the W10 client (or to the member server if you don't have one)
 - Import the AD modules with Export-PSSession
 - Try to create a new ADuser
@@ -55,8 +64,8 @@ Export-PSSession -session $session -CommandName *-AD* -outputmodule RemoteAD
 Import-Module RemoteAD -prefix Remote
 ```
 
-### 4. The As-Job switch
-From the W10 client, start a new PSSessuib with multiple computers
+# The As-Job switch
+From the W10 client, start a new PSSession with multiple computers
 
 ```Powershell
 New-PSSession -ComputerName "AD01","MEMBER01"
@@ -81,7 +90,7 @@ $allerrors = icm { receive-job events -keep } -session $all
 $allerrors | Group-Object Source -NoElement 
 ```
 
-### 5.The Second Hop problem
+# The Second Hop problem
 - Logon to the W10 client
 - Create shares on the domain controller and on the member server
 

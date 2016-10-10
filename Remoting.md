@@ -108,23 +108,26 @@ $allerrors | Group-Object Source -NoElement
 
 # 4. The Second Hop problem
 - From your W10 client
-- Create shares on the domain controller and on the member server 
+- Create shares on the domain controller and on the member server (see part 1) 
+
+* MEMBER01 = Server 2016 member server met GUI
+* AD01 = Domain Controller
 
 
-Run
 
 ```Powershell
 Invoke-Command MEMBER01 { copy-item c:\temp\keys.txt \\AD01\share }
 ```
 
 Werkt niet.
+Oplossing: Enable-WSMANCredSSP
 
-Op de client:
+Op de client (Windows 10):
 ```Powershell
 Enable-WSManCredSSP -Role Client -DelegateComputer *
 ```
 
-Op MEMBER01
+Op de server die je gebruikt als 'middleman', ie de memberserver:
 
 ```Powershell
 Enable-WSManCredSSP -Role Server

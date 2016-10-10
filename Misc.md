@@ -22,4 +22,7 @@ while ($result -eq $false) {
 $result
 $sam
 ```
- 
+
+Hints:
+Check een array: $users -contains "Naam" of $users -notcontains "Naam"
+

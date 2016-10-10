@@ -1,4 +1,4 @@
-## Legacy Remoting
+# Legacy Remoting
 
 Find out which cmdlets have a computer parameter
 
@@ -17,14 +17,14 @@ Get-WMIObject Win32_Process -computer 192.168.56.101 -credential $cred
 ```
 
 
-## Powershell Remoting
+# Powershell Remoting
 
-### Infrastructure 
+## Infrastructure 
   - 1 W10 client
   - 1 x Domain Controller (Server 2016 Core)
   - 1 x Member server (Server 2016 Gui or Core)
 
-### Op de Win10 client:
+## Op de Win10 client:
 
 ```Powershell
 Enable-PSRemoting -SkipNetworkProfileCheck -Force
@@ -33,9 +33,8 @@ Set-Item "wsman:\localhost\client\trustedhosts" -Value "*"
 
 ### Run some code
 - Check with Invoke-Command which services are stopped on the Domain Controller Server
-- Optional: try these commands as well to get the hang of it 
 
-One 1 One
+## One 1 One
 
 ```Powershell
 Invoke-command -ComputerName lab01 -Credential  $cred -Scriptblock { get-childitem "c:\program files"}  
@@ -44,7 +43,7 @@ Invoke-command -ComputerName lab01 -Credential  $cred -Scriptblock { get-service
 Invoke-Command -ComputerName lab01 -FilePath -FilePath getinfo.ps1
 ```
 
-###Run these commands on your domain controller (Server core)
+### Run these commands on your domain controller (Server core)
 Create a shared folder
 
 ```Powershell
@@ -52,7 +51,7 @@ Invoke-Command -ComputerName "192.168.56.110" -Credential $cred -ScriptBlock { N
 Invoke-Command -ComputerName "192.168.56.110" -Credential $cred -ScriptBlock { New-SmbShare -Path C:\share -Name Share -FullAccess "vagrant","admin" }
 ```
 
-###Run these commands on your member server:
+### Run these commands on your member server:
 ```Powershell
 Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { New-Item -ItemType Directory -Path "c:\temp" }
 Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { New-Item -ItemType File -Path "c:\temp\keys.txt" }
@@ -60,7 +59,9 @@ Invoke-Command -ComputerName "192.168.56.20" -Credential $cred -ScriptBlock { "q
 ```
 
 
-One 2 Many + Persistent Sessions:
+## One 2 Many + Persistent Sessions:
+Replace AD01 and MEMBER01 with your hostnames/IP addresses
+
 ```Powershell
 $session = New-PSSession -Computername AD01
 Invoke-Command -ScriptBlock { Get-Service wuauserv } -Session $session 
@@ -69,7 +70,7 @@ Invoke-Command -computerName AD01,MEMBER01 -command { Get-EventLog Security -new
 Invoke-Command -Session $session { get-wmiObject -Class Win32_operatingsystem | select caption }  
 ```
 
-### Implicit Remoting
+# Implicit Remoting
 - Logon to the W10 client (or to the member server if you don't have one)
 - Import the AD modules with Export-PSSession
 - Try to create a new ADuser
@@ -108,15 +109,9 @@ $allerrors | Group-Object Source -NoElement
 ```
 
 # The Second Hop problem
-- Logon to the W10 client
-- Create shares on the domain controller and on the member server
+- From your W10 client
+- Create shares on the domain controller and on the member server 
 
-```Powershell
-icm AD01 { new-item c:\share -ItemType 'Directory' } -Credential $cred
-icm AD01 { New-SmbShare -Name share -Path c:\share -FullAccess everyone } -Credential $cred
-icm MEMBER01 { new-item c:\temp -ItemType 'directory' } -Credential $cred
-icm MEMBER01 -Credential $cred { "herfhjghf345689345793406" | Out-File "c:\temp\keys.txt" }
-```
 
 Run
 
@@ -142,7 +137,10 @@ En dan:
 ```Powershell
 Invoke-Command MEMBER01 { copy-item c:\temp\keys.txt \\AD01\share } -Authentication CredSSP -Credential $cred
 ```
-
-
  
+Werkt nog niet. GPO aanpassen. 
+Op W10 workstation: 
+- Local Computer Policy -> Computer Configuration -> Administrative Templates -> System -> Credentials Delegation.
+- Enable **Allow Delegating Fresh credentials with NTLM-only server authentication**
+- Voeg WSMAN/* toe aan de lijst.
 

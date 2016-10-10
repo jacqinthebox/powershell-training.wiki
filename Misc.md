@@ -40,13 +40,20 @@ Check een array: $users -contains "Naam" of $users -notcontains "Naam"
 
 
 ## Spoiler
+
 1. Stel eerst de inlognaam samen
+```Powershell
 $prefix = ($first_name.Substring(0,3) + $last_name.Substring(0,3)).ToLower()
 $sam = $prefix + $x
+```
 
 2.Check of de inlognaam voorkomt in de array 
+
+```Powershell
 $result = $users -notcontains $sam
-
+```
 3.Increment het volgnummer op
-$x++
 
+```Powershell
+$x++
+```

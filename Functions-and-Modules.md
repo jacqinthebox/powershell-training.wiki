@@ -7,7 +7,10 @@ Als administrator:
 ```Powershell
 Set-ExecutionPolicy Bypass
 Invoke-WebRequest https://chocolatey.org/install.ps1 -UseBasicParsing | iex
-choco install sql-server-express
+choco install sql-server-express -force -yes
+
+$env:PSModulePath = $env:PSModulePath + ";C:\Program Files (x86)\Microsoft SQL Server\130\Tools\PowerShell\Modules"
+Import-Module SQLPS
 ```
 
 

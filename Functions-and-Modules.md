@@ -1,3 +1,17 @@
+# Functions & Modules
+
+## Installeer SQL Server 2016 Express met Choco 
+
+Als administrator:
+
+```Powershell
+Set-ExecutionPolicy Bypass
+Invoke-WebRequest https://chocolatey.org/install.ps1 -UseBasicParsing | iex
+choco install sql-server-express
+```
+
+
+
 ####Sla deze functie op als MessageModule.psm1
 
 ```Powershell

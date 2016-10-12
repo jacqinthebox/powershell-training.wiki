@@ -139,21 +139,6 @@ Vagrant.configure(2) do |config|
          v.linked_clone = true   
     end
    end
-
-  config.vm.define "chefserver" do |chefserver_config|
-    chefserver_config.vm.box = "bento/ubuntu-14.04"
-    chefserver_config.vm.hostname = "chefserver"
-    chefserver_config.vm.network "private_network", ip: "192.168.56.2"
-    chefserver_config.vm.provider "virtualbox" do |v| 
-         v.linked_clone = true
-         v.memory = 4096
-         v.cpus = 2
-    end
-     chefserver_config.vm.provision "shell", inline: <<-SHELL
-     sudo apt-get update && sudo apt-get upgrade -y
-     apt-get install -y wget git curl 
-     SHELL
-   end
 end
 
 ```

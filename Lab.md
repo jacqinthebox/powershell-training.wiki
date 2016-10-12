@@ -110,5 +110,35 @@ Enable-PSRemoting -SkipNetworkProfileCheck -Force
 Set-Item "wsman:\localhost\client\trustedhosts" -Value "*" 
 ```
 
+# Vagrant multimachine example
 
+```ruby
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure(2) do |config|
+
+  config.vm.define "lab01" do |lab01|
+  config.vm.box = "jacqinthebox/windowsserver2016core"
+  config.vm.hostname = "lab01"
+  config.vm.network :forwarded_port, guest: 3389, host: 33991, id: "rdp", auto_correct: true
+  config.vm.network "private_network", ip: "192.168.56.110"
+
+  config.vm.provider "virtualbox" do |v|
+    v.linked_clone = true
+    end
+  end
+
+  config.vm.define "lab02" do |lab02|
+  config.vm.box = "jacqinthebox/windowsserver2016"
+  config.vm.hostname = "lab02"
+  config.vm.network :forwarded_port, guest: 3389, host: 33992, id: "rdp", auto_correct: true
+  config.vm.network "private_network", ip: "192.168.56.120"
+     config.vm.provider "virtualbox" do |v| 
+         v.linked_clone = true   
+    end
+   end
+end
+
+```
 

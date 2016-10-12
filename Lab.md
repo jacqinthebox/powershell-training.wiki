@@ -112,6 +112,7 @@ Set-Item "wsman:\localhost\client\trustedhosts" -Value "*"
 
 # Vagrant multimachine example
 
+```Ruby
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 

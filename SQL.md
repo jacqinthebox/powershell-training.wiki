@@ -11,7 +11,7 @@ Installeer eventueel ook SQL Server Managament Studio:
 choco install sql-server-management-studio -y
 ```
 
-## Connect
+## Query de AdventureWorks Database
 Importeer de SQLPS module
 
 ```Powershell
@@ -19,11 +19,12 @@ $env:PSModulePath = $env:PSModulePath + ";C:\Program Files (x86)\Microsoft SQL S
 Import-Module SQLPS 
 ```
 
-### declareer de variabelen
+### Declareer de variabelen
 ```
 $instance = '.\sqlexpress' 
 $db = 'AdventureWorks2014'
 $query = 'Select top 10 * from HumanResources.vEmployee'
+```
 
 ### Voer de query uit tegen de AdventureWorks2014 database
 ```

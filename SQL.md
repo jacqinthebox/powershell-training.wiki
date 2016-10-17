@@ -1,6 +1,6 @@
 Voor deze oefening is nodig: member server plus GUI en RSAT-AD-Tools.
 
-## Installeer Chocolatey, SQL Server Express 2016 en de AdventureWorks database:
+### Installeer Chocolatey, SQL Server Express 2016 en de AdventureWorks database:
 
 ```Powershell
 Invoke-Webrequest https://raw.githubusercontent.com/jacqinthebox/powershell-training/master/tools/AdventureWorks.ps1 -UseBasicParsing | Invoke-WebRequest
@@ -11,7 +11,7 @@ Installeer eventueel ook SQL Server Managament Studio:
 choco install sql-server-management-studio -y
 ```
 
-## Query de AdventureWorks Database
+### Query de AdventureWorks Database
 Importeer de SQLPS module
 
 ```Powershell
@@ -31,7 +31,7 @@ $query = 'Select top 10 * from HumanResources.vEmployee'
 $mensen = (Invoke-Sqlcmd -Query $query -Database $db -ServerInstance $instance)
 ```
 
-## Importeer naar Active Directory
+### Importeer naar Active Directory
 
 ```Powershell
 
@@ -46,7 +46,7 @@ new-aduser -Name $m.LastName -GivenName $m.FirstName -Surname $m.LastName -Email
 }
 ```
 
-## Herschrijf onderstaand script tot een module 
+### Herschrijf onderstaand script tot een module 
 
 Inclusief help en foutenafhandeling
 

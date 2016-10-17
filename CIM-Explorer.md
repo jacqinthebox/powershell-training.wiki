@@ -59,33 +59,34 @@ Voer de volgende functie uit voor alle PC's in AD (of alleen voor je eigen machi
 Function Get-MDSInventory {
 
   param(
-  
+
     [Parameter(ValueFromPipeLine=$true)]
     [string]$Computername = $env:computername
     )
-  
+
     BEGIN{}
     PROCESS{
-      $result = @()
-      
+      #$result = @()
+
       $nics = Get-CimInstance -Classname Win32_NetworkAdapterConfiguration -ComputerName $Computername
-      
+
       foreach ($n in $nics) {
         $object = [pscustomobject]@{
                   computername = $computerName;
                   MacAddress = $n.MACAddress;
                   IPAddress = $n.IPAddress;
                   Caption = $n.Caption; 
-    
+
           }
-           $result += $object
+           #$result += $object
+           Write-Output $object
         }
-        
-        Write-Output $result
-           
+
+        #Write-Output $result
+
       }
-      
-     
+
+
     END{}
 
 }
@@ -93,7 +94,11 @@ Function Get-MDSInventory {
 Get-MDSInventory 
 
 #
+Get-MDSInventory | select-object ComputerName,MacAddress,Caption,@{n='IP';e={$_.IPAddress -join ","}} | Export-csv dump2.csv -NoTypeInformation
+
+#
 Get-MDSInventory | select-object ComputerName,MacAddress,Caption,@{n='IP';e={[string]::join(',', ($_.IPAddress))}} | Export-csv dump.csv -NoTypeInformation
+
 ```
 
 

@@ -1,3 +1,5 @@
+(Voor deze oefening is nodig: member server plus GUI en RSAT-AD-Tools).
+
 Installeer Chocolatey, SQL Server Express 2016 en de AdventureWorks database:
 
 ```Powershell
@@ -17,7 +19,7 @@ $env:PSModulePath = $env:PSModulePath + ";C:\Program Files (x86)\Microsoft SQL S
 Import-Module SQLPS 
 ```
 
-nieuwe OU
+Maak nieuwe OU
 ```
 New-ADOrganizationalUnit AW
 ```

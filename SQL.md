@@ -17,5 +17,9 @@ $env:PSModulePath = $env:PSModulePath + ";C:\Program Files (x86)\Microsoft SQL S
 Import-Module SQLPS 
 ```
 
+nieuwe OU
+```
+New-ADOrganizationalUnit AW
+```
 
 

@@ -59,7 +59,7 @@ Import-Module SQLPS
 
 $instance = '.\sqlexpress' 
 $db = 'AdventureWorks2014'
-$query = 'Select top 10 * from HumanResources.vEmployee'
+$query = 'Select top 10 * from HumanResources.vEmployee order by LastName'
 
 $mensen = (Invoke-Sqlcmd -Query $query -Database $db -ServerInstance $instance)
 
@@ -113,9 +113,24 @@ Function New-Function {
 ## Oefening 2. Exporteren van SQL naar csv
 
 Exporteer de medewerkers naar een csv bestand. Maar voeg toe aan het rapport:
-Datum in dienst = vandaag 
-Behandelaar = "Piet van Personeelszaken"
-BSN = 
+* Datum in dienst = vandaag 
+* Behandelaar = "Piet van Personeelszaken"
+* BSN = de bsn staat vermeld in onderstaande csv:
+
+```
+"BusinessEntityID","LastName","BSN"
+"285","Abbas","746458872"
+"38","Abercrombie","646458472"
+"211","Abolrous","546458472"
+"121","Ackerman","446458472"
+"67","Adams","437893364"
+"270","Ajenstat","937893364"
+"287","Alberts","633797014"
+"207","Alderson","258256162"
+"216","Alexander","626115243"
+"227","Altman","626004443"
+```
+
 
 
 

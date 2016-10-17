@@ -38,17 +38,18 @@ Hoe kan ik informatie vergaren over network interfaces?
 
 Get-CimClass –ClassName *network*
 
-Get-CimClass –ClassName` Win32_NetworkAdapterConfiguration`
- | Select -ExpandProperty CimClassProperties`
- | Select Name 
+```
+Er zit een nested object in de output. Deze kunnen extracten met -ExpandProperty:
+
+```
+Get-CimClass –ClassName Win32_NetworkAdapterConfiguration | Select -ExpandProperty CimClassProperties  | Select Name 
+```
 
 $nics = Get-CimInstance –ClassName Win32_NetworkAdapterConfiguration 
-
-
 $nics[0].MacAddress
 $nics[0].IpAddress
 $nics[0].Caption
-
+#etc
 ```
 
 Voer de volgende functie uit voor alle PC's in AD (of alleen voor je eigen machine):
@@ -66,8 +67,7 @@ Function Get-MDSInventory {
 
     BEGIN{}
     PROCESS{
-      #$result = @()
-
+      
       $nics = Get-CimInstance -Classname Win32_NetworkAdapterConfiguration -ComputerName $Computername
 
       foreach ($n in $nics) {
@@ -78,12 +78,11 @@ Function Get-MDSInventory {
                   Caption = $n.Caption; 
 
           }
-           #$result += $object
-           Write-Output $object
+          
+            Write-Output $object
         }
 
-        #Write-Output $result
-
+        
       }
 
 
@@ -102,7 +101,7 @@ Get-MDSInventory | select-object ComputerName,MacAddress,Caption,@{n='IP';e={[st
 ```
 
 
-###Extra: de 'join' method
+###De 'join' method
 Deze wordt gebruikt om een array te groeperen. Er zijn meer IP addressen per NIC (IPv6 en IPv4). De IPAdress property bestaat niet uit een enkele value, maar uit een array. Deze kunnen we 'concatenaten' met [string]::join(separator,value).
  
 https://blogs.technet.microsoft.com/heyscriptingguy/2014/07/16/join-me-in-a-few-string-methods-using-powershell/

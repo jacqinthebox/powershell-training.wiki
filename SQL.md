@@ -46,7 +46,7 @@ new-aduser -Name $m.LastName -GivenName $m.FirstName -Surname $m.LastName -Email
 }
 ```
 
-## Herschrijf het script tot een module 
+## Herschrijf onderstaand script tot een module 
 
 Inclusief help en foutenafhandeling
 
@@ -75,7 +75,7 @@ Skeleton script:
 
 ```Powershell
 
-Function Get-MyMessage {
+Function New-Function {
   <#
            .SYNOPSIS
             Creates an AD User from the AdventureWorks Database

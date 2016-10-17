@@ -27,11 +27,11 @@ $query = 'Select top 10 * from HumanResources.vEmployee'
 ```
 
 ### Voer de query uit tegen de AdventureWorks2014 database
-```
+```Powershell
 $mensen = (Invoke-Sqlcmd -Query $query -Database $db -ServerInstance $instance)
 ```
 
-### Importeer naar Active Directory
+## Importeer naar Active Directory
 
 ```Powershell
 
@@ -44,7 +44,68 @@ foreach ($m in $mensen) {
 new-aduser -Name $m.LastName -GivenName $m.FirstName -Surname $m.LastName -EmailAddress $m.EmailAddress -StreetAddress $m.AddressLine1 -City $m.City -Path "OU=AW,DC=MDS,DC=local" -AccountPassword $pass -Enabled $true
 
 }
+```
+
+## Herschrijf het script tot een module 
+
+Inclusief help en foutenafhandeling
+
+```Powershell
+
+$env:PSModulePath = $env:PSModulePath + ";C:\Program Files (x86)\Microsoft SQL Server\130\Tools\PowerShell\Modules" 
+Import-Module SQLPS 
+
+$instance = '.\sqlexpress' 
+$db = 'AdventureWorks2014'
+$query = 'Select top 10 * from HumanResources.vEmployee'
+
+$mensen = (Invoke-Sqlcmd -Query $query -Database $db -ServerInstance $instance)
+
+$pass = ConvertTo-SecureString -String "Help2016!" -AsPlainText -Force
+
+foreach ($m in $mensen) {
+
+    new-aduser -Name $m.LastName -GivenName $m.FirstName -Surname $m.LastName -EmailAddress $m.EmailAddress -StreetAddress $m.AddressLine1 -City $m.City -Path "OU=AW,DC=MDS,DC=local" -AccountPassword $pass -Enabled $true
+
+}
 
 ```
+
+Skeleton script:
+
+```Powershell
+
+Function Get-MyMessage {
+  <#
+           .SYNOPSIS
+            Creates an AD User from the AdventureWorks Database
+           .DESCRIPTION
+           .PARAMETER
+           .PARAMETER
+           .EXAMPLE
+  #>
+
+  [CmdletBinding()] 
+  Param(
+    [Parameter(Mandatory=$true)]	
+    [string]$Instance,
+    [Parameter(Mandatory=$true)]	
+    [string]$Database
+    #etcetera
+  ) 
+  BEGIN {
+    
+  }
+  PROCESS {
+    
+    }	
+  }
+  END {
+    
+  }
+}
+
+```
+
 
 

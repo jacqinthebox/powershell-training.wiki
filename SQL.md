@@ -132,7 +132,9 @@ Maar voeg toe aan het rapport:
 "227","Altman","626004443"
 ```
 
-Spoiler alert: hieronder een deel van een mogelijke oplossing:
+**Spoiler alert!** 
+
+Hieronder een deel van een mogelijke oplossing:
 
 ```Powershell
 $bsn = Import-Csv .\bsn.csv

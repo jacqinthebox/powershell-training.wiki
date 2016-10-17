@@ -25,7 +25,7 @@ Import-Module SQLPS
 ```
 $instance = '.\sqlexpress' 
 $db = 'AdventureWorks2014'
-$query = 'Select top 10 * from HumanResources.vEmployee'
+$query = 'Select top 10 * from HumanResources.vEmployee order by LastName'
 ```
 
 ### Voer de query uit tegen de AdventureWorks2014 database
@@ -135,13 +135,14 @@ Maar voeg toe aan het rapport:
 Spoiler alert: hieronder een deel van een mogelijke oplossing:
 
 ```Powershell
+$bsn = Import-Csv .\bsn.csv
 
 foreach ($m in $mensen) {
     
    foreach ($b in $bsn) {
         
         if ($b.BusinessEntityID -eq $m.BusinessEntityID) {
-               $bdnr = $b.bsn
+               $bsnnr = $b.bsn
         }
 
     } 
@@ -151,7 +152,7 @@ foreach ($m in $mensen) {
         GivenName = $m.FirstName;
         InDienst = Get-Date;
         Behandelaar = "Piet van Personeelszaken"
-        BSN = $bdnr;
+        BSN = $bsnnr;
        }
       
     Write-Output $object

@@ -112,7 +112,8 @@ Function New-Function {
 
 ## Oefening 2. Exporteren van SQL naar csv
 
-Exporteer de medewerkers naar een csv bestand. Maar voeg toe aan het rapport:
+Schrijf een nieuwe functie die de medewerkers exporteert naar een csv bestand. 
+Maar voeg toe aan het rapport:
 * Datum in dienst = vandaag 
 * Behandelaar = "Piet van Personeelszaken"
 * BSN = de bsn staat vermeld in onderstaande csv:
@@ -131,7 +132,32 @@ Exporteer de medewerkers naar een csv bestand. Maar voeg toe aan het rapport:
 "227","Altman","626004443"
 ```
 
+Spoiler alert: hieronder een deel van een mogelijke oplossing:
 
+```Powershell
+
+foreach ($m in $mensen) {
+    
+   foreach ($b in $bsn) {
+        
+        if ($b.BusinessEntityID -eq $m.BusinessEntityID) {
+               $bdnr = $b.bsn
+        }
+
+    } 
+
+    $object = [pscustomobject]@{
+        LastName = $m.LastName;
+        GivenName = $m.FirstName;
+        InDienst = Get-Date;
+        Behandelaar = "Piet van Personeelszaken"
+        BSN = $bdnr;
+       }
+      
+    Write-Output $object
+    }
+   }
+```
 
 
 

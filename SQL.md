@@ -1,4 +1,6 @@
-Voor deze oefening is nodig: member server plus GUI en RSAT-AD-Tools.
+Voor deze oefeningen zijn nodig: member server plus GUI en RSAT-AD-Tools.
+
+## Oefening 1. SQL en AD
 
 ### Installeer Chocolatey, SQL Server Express 2016 en de AdventureWorks database:
 
@@ -106,6 +108,15 @@ Function New-Function {
 }
 
 ```
+
+
+## Oefening 2. Exporteren van SQL naar csv
+
+Exporteer de medewerkers naar een csv bestand. Maar voeg toe aan het rapport:
+Datum in dienst = vandaag 
+Behandelaar = "Piet van Personeelszaken"
+BSN = 
+
 
 
 

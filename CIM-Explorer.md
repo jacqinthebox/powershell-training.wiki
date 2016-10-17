@@ -45,6 +45,8 @@ Er zit een nested object in de output. Deze kunnen extracten met -ExpandProperty
 Get-CimClass –ClassName Win32_NetworkAdapterConfiguration | Select -ExpandProperty CimClassProperties  | Select Name 
 ```
 
+Info over de nics kun je dus verkrijgen door de Win32_NetworkAdapterConfiguration op te vragen:
+```Powershell
 $nics = Get-CimInstance –ClassName Win32_NetworkAdapterConfiguration 
 $nics[0].MacAddress
 $nics[0].IpAddress
@@ -52,7 +54,7 @@ $nics[0].Caption
 #etc
 ```
 
-Voer de volgende functie uit voor alle PC's in AD (of alleen voor je eigen machine):
+Beter in een functie. Voer de volgende functie uit voor alle PC's in AD (of alleen voor je eigen machine):
 
 ```Powershell
 # Enable-PSRemoting

@@ -56,3 +56,30 @@ In het manifest pas je deze waarden aan:
 * RootModule = 'cHostfileEntryResource.psm1'
 * DscResourcesToExport = 'HostfileEntry'
 
+Test de custom resource als bijvoorbeeld als volgt:
+
+```Powershell
+Configuration HostfileConfig
+{
+    Import-DscResource –ModuleName 'PSDesiredStateConfiguration'
+    Import-DSCResource -ModuleName 'cHostfileEntryResource'
+    
+    
+      HostFileEntry file
+      {
+        Ip = "192.168.56.3"
+        Hostname = "sql.dev.local"
+        Ensure = "Present"
+      } 
+    
+}
+
+HostfileConfig -Outputpath C:\dsc
+Start-DscConfiguration -Path c:\dsc -Wait -Verbose -Force
+```
+
+### Maak de custom resource compleet
+We hebben nu alleen het ```ensure present``` scenario geimplementeerd.
+Wat als iemand nu ```ensure absent``` opgeeft in de config?
+
+Schrijf deze code af (regel 35 en 36). Deze code moet dus een entry uit de hostfile verwijderen.

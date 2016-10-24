@@ -49,7 +49,7 @@ Controleer of de web server is geinstalleerd.
 
 * Maak folder: c:\program files\WindowsPowershell\Modules\cHostfileEntryResource
 * CD
-* Sla cHostfileEntryResource.ps1 op als .psm1
+* Sla [cHostfileEntryResource.ps1](https://github.com/jacqinthebox/powershell-training/blob/master/dsc-class/cHostfileEntryResource.ps1) op als cHostFileEntryResource.psm1
 * Maak een module manifest: ``` New-ModuleManifest -Path cHostfileEntryResource.psd1 ```
 
 In het manifest pas je deze waarden aan:

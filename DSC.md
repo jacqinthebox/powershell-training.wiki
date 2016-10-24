@@ -83,3 +83,21 @@ We hebben nu alleen het ```ensure present``` scenario geimplementeerd.
 Wat als iemand nu ```ensure absent``` opgeeft in de config?
 
 Schrijf deze code af (regel 35 en 36). Deze code moet dus een entry uit de hostfile verwijderen.
+
+Hint: Maak een nieuwe method in de class
+
+Bijvoorbeeld:
+
+```Powershell
+
+  [void] RemoveHostFileEntry()
+    {
+       $ipaddress = $this.Ip
+       $hostn = $this.Hostname
+
+      Get-Content $hostfile | Where { $_ -notmatch "^$hostn" } | Set-Content c:\temp\hosts
+      Copy-Item C:\temp\hosts $hostfile -Force
+
+    }
+
+```

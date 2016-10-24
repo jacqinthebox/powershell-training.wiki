@@ -1,3 +1,5 @@
+## 1. Easy DSC
+
 #### Een MOF file genereren
 * Log in met op een domain joined Windows 10 client
 * Maak een folder c:\dsc
@@ -41,3 +43,16 @@ Start-DscConfiguration -Path C:\DSC -Wait -Verbose -Credential
 
 #### Controle
 Controleer of de web server is geinstalleerd.
+
+
+## 2. DSC Custom Resource
+
+* Maak folder: c:\program files\WindowsPowershell\Modules\cHostfileEntryResource
+* CD
+* Sla cHostfileEntryResource.ps1 op als .psm1
+* Maak een module manifest: ``` New-ModuleManifest -Path cHostfileEntryResource.psd1 ```
+
+In het manifest pas je deze waarden aan:
+* RootModule = 'cHostfileEntryResource.psm1'
+* DscResourcesToExport = 'HostfileEntry'
+
